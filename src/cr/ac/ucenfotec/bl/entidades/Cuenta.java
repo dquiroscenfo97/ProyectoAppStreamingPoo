@@ -50,6 +50,10 @@ public  abstract class Cuenta {
         }
         this.nombreUsuario = nombreUsuario;
     }
+
+    public String getContrasenia() {
+        return contrasenia;
+    }
     //Utilidades
 
     public static boolean esContraseniaValida(String contrasenia) {

@@ -5,29 +5,21 @@ import java.util.ArrayList;
 
 public class ListaReproduccion {
 
-    //Atributos
-
+    // Atributos
     private String nombre;
     private LocalDate fechaCreacion;
     private double calificacion;
     private ArrayList<Cancion> canciones;
 
-    //Métodos
-
-    //Contructores
-
-    //Constructor completo
-
+    // Constructores
     public ListaReproduccion(String nombre, LocalDate fechaCreacion, double calificacion) {
         this.nombre = nombre;
         this.fechaCreacion = fechaCreacion;
         setCalificacion(calificacion);
-        canciones = new ArrayList<>();
+        this.canciones = new ArrayList<>();
     }
 
-    //Setters y getters
-
-
+    // Setters y getters
     public String getNombre() {
         return nombre;
     }
@@ -55,16 +47,15 @@ public class ListaReproduccion {
         this.calificacion = Math.round(calificacion * 10.0) / 10.0;
     }
 
-
     public ArrayList<Cancion> getCanciones() {
         return canciones;
     }
 
-    public int getCantidadCanciones(){
+    public int getCantidadCanciones() {
         return canciones.size();
     }
 
-    //Utilidades
+    // Utilidades
     @Override
     public String toString() {
         return "\nNombre: " + nombre +
@@ -73,6 +64,7 @@ public class ListaReproduccion {
                 "\nCantidad de canciones: " + getCantidadCanciones();
     }
 
+    // NOTA: Se mantiene sobrecargado como solicitaste.
     public boolean equals(ListaReproduccion lista) {
         if (lista == null) {
             return false;
@@ -80,6 +72,7 @@ public class ListaReproduccion {
         return this.nombre.equalsIgnoreCase(lista.nombre);
     }
 
+    // Operaciones
     public boolean agregarCancion(Cancion cancionPorAgregar) {
         if (cancionPorAgregar == null) {
             throw new IllegalArgumentException("La canción a agregar no puede ser nula.");
@@ -93,20 +86,18 @@ public class ListaReproduccion {
         return true;
     }
 
-    private void calcularCalificacion(){
-        if(canciones.isEmpty()){
+    private void calcularCalificacion() {
+        if (canciones.isEmpty()) {
             setCalificacion(0.0);
             return;
         }
 
         double sumaTotal = 0.0;
-
-        for(Cancion cancion : canciones){
-            sumaTotal = sumaTotal + cancion.getCalificacion();
+        for (Cancion cancion : canciones) {
+            sumaTotal += cancion.getCalificacion();
         }
 
         double promedio = sumaTotal / canciones.size();
-
         setCalificacion(promedio);
     }
 
@@ -122,13 +113,13 @@ public class ListaReproduccion {
         return fueEliminada;
     }
 
-    public Cancion buscarCancionEnLista(String titulo){
-        if(titulo == null){
+    public Cancion buscarCancionEnLista(String titulo) {
+        if (titulo == null) {
             return null;
         }
 
-        for(Cancion cancion : canciones){
-            if(cancion.getTitulo().equalsIgnoreCase(titulo)){
+        for (Cancion cancion : canciones) {
+            if (cancion.getTitulo().equalsIgnoreCase(titulo)) {
                 return cancion;
             }
         }

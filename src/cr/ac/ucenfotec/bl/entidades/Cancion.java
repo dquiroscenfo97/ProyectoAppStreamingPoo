@@ -5,7 +5,6 @@ import java.time.LocalDate;
 public class Cancion {
 
     //Atributos
-
     private String titulo;
     private String genero;
     private String artista;
@@ -19,14 +18,10 @@ public class Cancion {
     private int cantidadCalificaciones;
     private String rutaArchivoAudio;
 
-
-    //Métodos
-
     //Constructores
 
-    //Constructor Completo
-
-    public Cancion(String titulo, String genero, String artista, String compositor, LocalDate fechaLanzamiento, String album, String caratula, double calificacion, double precio, int vecesComprada, String rutaArchivoAudio) {
+    //Constructor Completo (Para leer desde la base de datos)
+    public Cancion(String titulo, String genero, String artista, String compositor, LocalDate fechaLanzamiento, String album, String caratula, double calificacion, double precio, int vecesComprada, int cantidadCalificaciones, String rutaArchivoAudio) {
         this.titulo = titulo;
         this.genero = genero;
         this.artista = artista;
@@ -38,11 +33,15 @@ public class Cancion {
         setVecesComprada(vecesComprada);
         setCalificacion(calificacion);
         setPrecio(precio);
-        this.cantidadCalificaciones = 0;
+        this.cantidadCalificaciones = cantidadCalificaciones;
+    }
+
+    //Constructor para crear canciones nuevas (cantidadCalificaciones inicia en 0)
+    public Cancion(String titulo, String genero, String artista, String compositor, LocalDate fechaLanzamiento, String album, String caratula, double calificacion, double precio, int vecesComprada, String rutaArchivoAudio) {
+        this(titulo, genero, artista, compositor, fechaLanzamiento, album, caratula, calificacion, precio, vecesComprada, 0, rutaArchivoAudio);
     }
 
     //Setters y getters
-
 
     public String getTitulo() {
         return titulo;
@@ -90,24 +89,21 @@ public class Cancion {
 
     public void setAlbum(String album) {
         this.album = album;
-
         if (album == null || album.trim().isEmpty()) {
             this.caratula = "imagenes/caratula_predeterminada.png";
         }
     }
+
     public String getCaratula() {
         return caratula;
     }
 
     public void setCaratula(String caratula) {
-
         if (this.album == null || this.album.trim().isEmpty()) {
             this.caratula = "imagenes/caratula_predeterminada.png";
-        }
-        else if (caratula == null || caratula.trim().isEmpty()) {
+        } else if (caratula == null || caratula.trim().isEmpty()) {
             this.caratula = "imagenes/caratula_predeterminada.png";
-        }
-        else {
+        } else {
             this.caratula = caratula;
         }
     }
@@ -145,11 +141,13 @@ public class Cancion {
         this.vecesComprada = vecesComprada;
     }
 
-    public String getRutaArchivoAudio(){
-        return rutaArchivoAudio;
+    public int getCantidadCalificaciones() {
+        return cantidadCalificaciones;
     }
 
-    
+    public String getRutaArchivoAudio() {
+        return rutaArchivoAudio;
+    }
 
     //Utilidades
     public boolean equals(Cancion cancion) {
@@ -161,8 +159,8 @@ public class Cancion {
     }
 
     @Override
-    public String toString(){
-        return  "\nTítulo: " + titulo +
+    public String toString() {
+        return "\nTítulo: " + titulo +
                 "\nGénero: " + genero +
                 "\nArtista: " + artista +
                 "\nCompositor: " + compositor +
@@ -179,8 +177,7 @@ public class Cancion {
     }
 
     //Operaciones
-
-    public void incrementarVecesComprada (){
+    public void incrementarVecesComprada() {
         this.vecesComprada = this.vecesComprada + 1;
     }
 
@@ -188,14 +185,8 @@ public class Cancion {
         if (!esCalificacionValida(nuevaNota)) {
             throw new IllegalArgumentException("La calificación a agregar debe estar entre 0.0 y 5.0.");
         }
-
         this.calificacion = ((this.calificacion * this.cantidadCalificaciones) + nuevaNota) / (this.cantidadCalificaciones + 1);
         this.cantidadCalificaciones++;
-
         this.calificacion = Math.round(this.calificacion * 10.0) / 10.0;
-    }
-
-    private void redondearUnaCifra(double valor) {
-        this.calificacion = Math.round(valor * 10.0) / 10.0;
     }
 }
